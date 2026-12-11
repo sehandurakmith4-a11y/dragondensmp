@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JujutsuK // Forge 1.20.1 Cursed Realm</title>
+  <style>
+    :root {
+      --bg-void: #07070a;
+      --bg-panel: rgba(13, 14, 20, 0.88);
+      --bg-panel-solid: #0e1017;
+      --ink-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f4f4f8;
+      --text-muted: #989cb0;
+      --accent: #00e5ff;
+      --accent-glow: rgba(0, 229, 255, 0.35);
+      --crimson: #ff1e42;
+      --font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-jp: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS PMincho', serif;
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #domain-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #domain-photo-bg {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.24;
+      mix-blend-mode: lighten;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, background-image 0.4s ease;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, transparent 15%, rgba(5, 5, 8, 0.92) 95%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .jp-rail {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-family: var(--font-jp);
+      font-weight: 900;
+      letter-spacing: 0.45em;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.16);
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+    }
+    .jp-rail.left { left: 14px; }
+    .jp-rail.right { right: 14px; }
+
+    .shell {
+      position: relative;
+      z-index: 3;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 28px 60px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--ink-border);
+      border-left: 4px solid var(--accent);
+      backdrop-filter: blur(12px);
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .seal-emblem {
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-jp);
+      font-weight: 900;
+      color: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+      transform: rotate(45deg);
+    }
+
+    .seal-emblem span {
+      transform: rotate(-45deg);
+      font-size: 1.1rem;
+    }
+
+    .brand-title h1 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      letter-spacing: 0.12em;
+      line-height: 1;
+    }
+
+    .brand-title small {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ip-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ip-pill:hover {
+      background: var(--accent);
+      color: #050508;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .ip-pill .tag {
+      background: var(--accent);
+      color: #050508;
+      font-weight: 800;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+    }
+
+    .ip-pill:hover .tag {
+      background: #050508;
+      color: var(--accent);
+    }
+
+    .discord-btn {
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      border: 1px solid var(--ink-border);
+      padding: 9px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      transition: 0.2s ease;
+    }
+
+    .discord-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-top: 26px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .jp-rail { display: none; }
+    }
+
+    .manga-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--ink-border);
+      padding: 34px 30px;
+      position: relative;
+      backdrop-filter: blur(14px);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+    }
+
+    .manga-panel::before {
+      content: "CLASSIFIED // TOKYO JUJUTSU HIGH";
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+    }
+
+    .kanji-calligraphy {
+      font-family: var(--font-jp);
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 0 28px var(--accent-glow);
+      line-height: 1.1;
+      margin-bottom: 6px;
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .romaji-sub {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .hero-desc {
+      color: #c8cbe0;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      max-width: 56ch;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #050508;
+      border: none;
+      padding: 13px 22px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--ink-border);
+      padding: 13px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .domain-console {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent);
+      padding: 26px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.75);
+    }
+
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--ink-border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      margin-right: 6px;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .domain-selector {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .domain-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--ink-border);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .domain-btn:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateX(4px);
+    }
+
+    .domain-btn.active {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .domain-btn strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .domain-btn span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .domain-btn .jp-badge {
+      font-family: var(--font-jp);
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .media-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .media-btn {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--ink-border);
+      color: var(--text-main);
+      padding: 9px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .media-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .dossier-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 34px;
+      border-bottom: 1px solid var(--ink-border);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--ink-border);
+      border-bottom: none;
+      color: var(--text-muted);
+      padding: 13px 22px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-panel-solid);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: inset 0 3px 0 var(--accent);
+    }
+
+    .dossier-body {
+      background: var(--bg-panel);
+      border: 1px solid var(--ink-border);
+      border-top: none;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .mod-card {
+      background: rgba(6, 7, 11, 0.85);
+      border: 1px solid var(--ink-border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s ease;
+    }
+
+    .mod-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .mod-type {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .mod-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .mod-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .mod-link {
+      display: inline-block;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #050508;
+      background: var(--accent);
+      padding: 8px 12px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .mod-link:hover {
+      filter: brightness(1.15);
+    }
+
+    .grades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .grade-card {
+      background: rgba(6, 7, 11, 0.85);
+      border: 1px solid var(--ink-border);
+      border-top: 3px solid var(--accent);
+      padding: 22px;
+    }
+
+    .grade-card.special {
+      border-top-color: var(--crimson);
+      box-shadow: inset 0 0 24px rgba(255, 30, 66, 0.12);
+    }
+
+    .grade-tier {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .grade-card.special .grade-tier {
+      color: var(--crimson);
+    }
+
+    .grade-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .grade-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .rules-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .rule-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: rgba(6, 7, 11, 0.85);
+      border: 1px solid var(--ink-border);
+      padding: 16px 20px;
+    }
+
+    .rule-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 9px;
+      flex-shrink: 0;
+    }
+
+    .rule-text strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .rule-text span {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #050508;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 12px 18px;
+      z-index: 99;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="domain-canvas"></canvas>
+  <div id="domain-photo-bg"></div>
+  <div class="vignette"></div>
+
+  <div class="jp-rail left">呪術廻戦 // 領域展開 // 特別級</div>
+  <div class="jp-rail right">FORGE 1.20.1 // JUJUTSUK SERVER</div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal-emblem"><span>呪</span></div>
+        <div class="brand-title">
+          <h1>JUJUTSUK</h1>
+          <small>Forge 1.20.1 Sorcery Server</small>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="ip-pill" onclick="copyIP()" title="Click to copy server IP">
+          <span class="tag">1.20.1</span>
+          <span id="server-ip">jujutsukaisen.hostserv.xyz</span>
+          <span>[COPY]</span>
+        </button>
+        <a class="discord-btn" href="https://discord.gg/hUv5D5pUQ" target="_blank" rel="noopener">
+          DISCORD // JOIN
+        </a>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div class="manga-panel">
+        <div class="kanji-calligraphy" id="domain-kanji">無量空処</div>
+        <div class="romaji-sub" id="domain-romaji">Ryōiki Tenkai: Muryōkūsho</div>
+        <h2 class="hero-headline">Enter the Cursed Realm</h2>
+        <p class="hero-desc">
+          Master innate Cursed Techniques, clash Domain Expansions, and ascend from Grade 4 to Special Grade on <strong>JujutsuK</strong> — a custom Minecraft Forge 1.20.1 combat server.
+        </p>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="copyIP()">Copy Server IP</button>
+          <button class="btn-outline" onclick="switchTab('mods')">Get 4 Required Mods</button>
+        </div>
+      </div>
+
+      <aside class="domain-console">
+        <div>
+          <div class="console-header">
+            <span><i class="status-dot"></i>DOMAIN ENGINE</span>
+            <span id="domain-status">GOJO // ACTIVE</span>
+          </div>
+
+          <div class="domain-selector">
+            <button class="domain-btn active" data-domain="gojo" onclick="selectDomain('gojo')">
+              <div>
+                <strong>Satoru Gojo</strong>
+                <span>Muryōkūsho // Unlimited Void</span>
+              </div>
+              <div class="jp-badge">無量空処</div>
+            </button>
+
+            <button class="domain-btn" data-domain="sukuna" onclick="selectDomain('sukuna')">
+              <div>
+                <strong>Ryomen Sukuna</strong>
+                <span>Fukuma Mizushi // Malevolent Shrine</span>
+              </div>
+              <div class="jp-badge">伏魔御廚子</div>
+            </button>
+
+            <button class="domain-btn" data-domain="megumi" onclick="selectDomain('megumi')">
+              <div>
+                <strong>Megumi Fushiguro</strong>
+                <span>Kangō An'eitei // Chimera Shadow Garden</span>
+              </div>
+              <div class="jp-badge">嵌合暗翳庭</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="media-controls">
+          <button class="media-btn" onclick="triggerDomainAudio()">🔊 Play Domain SFX</button>
+          <button class="media-btn" onclick="document.getElementById('mp3-input').click()">🎵 Set MP3</button>
+          <button class="media-btn" onclick="document.getElementById('photo-input').click()">🖼 Set BG Art</button>
+          <input type="file" id="mp3-input" accept="audio/*" hidden onchange="handleMp3Upload(event)">
+          <input type="file" id="photo-input" accept="image/*" hidden onchange="handlePhotoUpload(event)">
+        </div>
+      </aside>
+    </section>
+
+    <nav class="dossier-nav">
+      <button class="tab-btn active" data-tab="mods" onclick="switchTab('mods')">01 // REQUIRED MODPACK (4)</button>
+      <button class="tab-btn" data-tab="grades" onclick="switchTab('grades')">02 // SORCERER GRADES</button>
+      <button class="tab-btn" data-tab="rules" onclick="switchTab('rules')">03 // JUJUTSU LAWS</button>
+    </nav>
+
+    <main class="dossier-body">
+      <div id="tab-mods" class="tab-pane active">
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Install <strong>Minecraft Forge 1.20.1</strong> and place all 4 required mods into your <code>mods</code> folder before connecting.
+        </p>
+        <div class="mods-grid">
+          <div class="mod-card">
+            <div>
+              <div class="mod-type">Core Combat Mod</div>
+              <h3>Jujutsu Craft (Sorcery Fight)</h3>
+              <p>Adds Cursed Energy, Domain Expansions, Reverse Cursed Technique, and iconic JJK bosses.</p>
+            </div>
+            <a class="mod-link" href="https://www.curseforge.com/minecraft/mc-mods/sorceryfight" target="_blank" rel="noopener">Download on CurseForge</a>
+          </div>
+
+          <div class="mod-card">
+            <div>
+              <div class="mod-type">3D Entity Library</div>
+              <h3>GeckoLib (1.20.1)</h3>
+              <p>Required 3D entity and cursed spirit animation engine needed for Jujutsu Craft models and skills.</p>
+            </div>
+            <a class="mod-link" href="https://www.curseforge.com/minecraft/mc-mods/geckolib" target="_blank" rel="noopener">Download on CurseForge</a>
+          </div>
+
+          <div class="mod-card">
+            <div>
+              <div class="mod-type">Hand Sign &amp; Pose Engine</div>
+              <h3>playerAnimator (1.20.1)</h3>
+              <p>Enables custom hand signs, Domain Expansion poses, and martial arts combat animations.</p>
+            </div>
+            <a class="mod-link" href="https://www.curseforge.com/minecraft/mc-mods/playeranimator" target="_blank" rel="noopener">Download on CurseForge</a>
+          </div>
+
+          <div class="mod-card">
+            <div>
+              <div class="mod-type">Account Security</div>
+              <h3>Simple Login (1.20.1)</h3>
+              <p>Protects your sorcerer account on the server with <code>/register</code> and <code>/login</code> authentication.</p>
+            </div>
+            <a class="mod-link" href="https://www.curseforge.com/minecraft/mc-mods/simple-login" target="_blank" rel="noopener">Download on CurseForge</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-grades" class="tab-pane">
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Complete missions, exorcise Cursed Spirits, and defeat Special Grade bosses to ascend the Jujutsu hierarchy.
+        </p>
+        <div class="grades-grid">
+          <div class="grade-card">
+            <div class="grade-tier">GRADE 4 – GRADE 2</div>
+            <h3>Jujutsu Student</h3>
+            <p>Awaken your innate Cursed Technique, master basic Cursed Energy reinforcement, and hunt low-grade curses.</p>
+          </div>
+
+          <div class="grade-card">
+            <div class="grade-tier">GRADE 1 – SEMI-SPECIAL</div>
+            <h3>Veteran Sorcerer</h3>
+            <p>Unlock Maximum Techniques, Simple Domain counters, and challenge Disaster Curses in coordinated raids.</p>
+          </div>
+
+          <div class="grade-card special">
+            <div class="grade-tier">SPECIAL GRADE // APEX</div>
+            <h3>Honored One / King of Curses</h3>
+            <p>Unleash full Domain Expansions, Reverse Cursed Technique, and compete for the #1 rank on JujutsuK.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-rules" class="tab-pane">
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Binding Vows enforced across the server to keep sorcerer duels fair and competitive.
+        </p>
+        <div class="rules-list">
+          <div class="rule-row">
+            <div class="rule-num">01</div>
+            <div class="rule-text">
+              <strong>No Hacked Clients or X-Ray</strong>
+              <span>Use only approved performance mods alongside the 4 required Forge 1.20.1 mods.</span>
+            </div>
+          </div>
+
+          <div class="rule-row">
+            <div class="rule-num">02</div>
+            <div class="rule-text">
+              <strong>No Spawn Camping</strong>
+              <span>Allow newly joined or recently respawned players safe passage out of spawn zones.</span>
+            </div>
+          </div>
+
+          <div class="rule-row">
+            <div class="rule-num">03</div>
+            <div class="rule-text">
+              <strong>Respect Domain Duels</strong>
+              <span>Do not exploit bugs or combat-log to escape active Domain clashes.</span>
+            </div>
+          </div>
+
+          <div class="rule-row">
+            <div class="rule-num">04</div>
+            <div class="rule-text">
+              <strong>Report Bugs on Discord</strong>
+              <span>Join <a href="https://discord.gg/hUv5D5pUQ" target="_blank" rel="noopener" style="color: var(--accent);">discord.gg/hUv5D5pUQ</a> for support, updates, and ban appeals.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      JUJUTSUK // MINECRAFT FORGE 1.20.1 // IP: jujutsukaisen.hostserv.xyz // DISCORD.GG/HUV5D5PUQ
+    </footer>
+  </div>
+
+  <div id="toast">IP COPIED TO CLIPBOARD</div>
+  <audio id="custom-audio"></audio>
+
+  <script>
+    const DOMAINS = {
+      gojo: {
+        kanji: "無量空処",
+        romaji: "Ryōiki Tenkai: Muryōkūsho",
+        status: "GOJO // UNLIMITED VOID",
+        accent: "#00e5ff",
+        glow: "rgba(0, 229, 255, 0.38)",
+        mode: "void"
+      },
+      sukuna: {
+        kanji: "伏魔御廚子",
+        romaji: "Ryōiki Tenkai: Fukuma Mizushi",
+        status: "SUKUNA // MALEVOLENT SHRINE",
+        accent: "#ff1e42",
+        glow: "rgba(255, 30, 66, 0.42)",
+        mode: "shrine"
+      },
+      megumi: {
+        kanji: "嵌合暗翳庭",
+        romaji: "Ryōiki Tenkai: Kangō An'eitei",
+        status: "MEGUMI // CHIMERA SHADOW GARDEN",
+        accent: "#9d4edd",
+        glow: "rgba(157, 78, 221, 0.42)",
+        mode: "shadow"
+      }
+    };
+
+    let currentDomain = "gojo";
+    const domainAudios = {};
+    const domainPhotos = {};
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function copyIP() {
+      navigator.clipboard.writeText("jujutsukaisen.hostserv.xyz");
+      showToast("COPIED: jujutsukaisen.hostserv.xyz");
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-pane").forEach(pane => {
+        pane.classList.toggle("active", pane.id === "tab-" + tabId);
+      });
+    }
+
+    function selectDomain(key) {
+      currentDomain = key;
+      const d = DOMAINS[key];
+      document.documentElement.style.setProperty("--accent", d.accent);
+      document.documentElement.style.setProperty("--accent-glow", d.glow);
+
+      document.getElementById("domain-kanji").textContent = d.kanji;
+      document.getElementById("domain-romaji").textContent = d.romaji;
+      document.getElementById("domain-status").textContent = d.status;
+
+      document.querySelectorAll(".domain-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.domain === key);
+      });
+
+      const bg = document.getElementById("domain-photo-bg");
+      bg.style.backgroundImage = domainPhotos[key] ? `url(${domainPhotos[key]})` : "none";
+
+      triggerDomainAudio();
+    }
+
+    function handleMp3Upload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      domainAudios[currentDomain] = URL.createObjectURL(file);
+      showToast(`MP3 BOUND TO ${currentDomain.toUpperCase()}`);
+      triggerDomainAudio();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      domainPhotos[currentDomain] = url;
+      document.getElementById("domain-photo-bg").style.backgroundImage = `url(${url})`;
+      showToast(`BG ART BOUND TO ${currentDomain.toUpperCase()}`);
+    }
+
+    function triggerDomainAudio() {
+      const player = document.getElementById("custom-audio");
+      if (domainAudios[currentDomain]) {
+        player.src = domainAudios[currentDomain];
+        player.currentTime = 0;
+        player.play();
+        return;
+      }
+
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (currentDomain === "gojo") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.9);
+        } else if (currentDomain === "sukuna") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(140, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.85);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.9);
+        }
+
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.95);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.95);
+      } catch (err) {}
+    }
+
+    const canvas = document.getElementById("domain-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: -Math.random() * 1.1 - 0.2
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const d = DOMAINS[currentDomain];
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+
+        ctx.beginPath();
+        ctx.fillStyle = d.accent;
+        ctx.globalAlpha = 0.45;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.globalAlpha = 0.14;
+      ctx.strokeStyle = d.accent;
+      ctx.lineWidth = 1.2;
+      const cx = canvas.width * 0.72;
+      const cy = canvas.height * 0.34;
+      const t = Date.now() * 0.001;
+
+      if (d.mode === "void") {
+        for (let i = 1; i <= 3; i++) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 70 * i + Math.sin(t + i) * 10, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (d.mode === "shrine") {
+        for (let i = 0; i < 6; i++) {
+          const angle = t * 0.4 + (i * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * 220, cy + Math.sin(angle) * 220);
+          ctx.lineTo(cx - Math.cos(angle) * 220, cy - Math.sin(angle) * 220);
+          ctx.stroke();
+        }
+      } else {
+        for (let i = 1; i <= 4; i++) {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + 80, 90 * i, 24 * i + Math.cos(t + i) * 6, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
