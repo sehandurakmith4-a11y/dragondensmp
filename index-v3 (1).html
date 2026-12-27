@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Union Assurance Advisor Desk — Remote Proposal &amp; WhatsApp Send</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #17202a;
+    --muted: #566573;
+    --accent: #b83227;
+    --accent-dark: #92261d;
+    --accent-soft: #fdf2f0;
+    --border: #dce1e7;
+    --ok: #1e7e4f;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    background: #142238;
+    color: #fff;
+    padding: 18px 20px;
+    border-bottom: 4px solid var(--accent);
+  }
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  header p {
+    margin: 3px 0 0;
+    color: #d0d9e4;
+    font-size: 0.9rem;
+  }
+  nav.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  nav.tabs button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  nav.tabs button.active {
+    background: #142238;
+    color: #fff;
+    border-color: #142238;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(20, 34, 56, 0.04);
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+  }
+  .card h3 {
+    margin: 14px 0 8px;
+    font-size: 0.95rem;
+    color: #2c3e50;
+  }
+  .sub {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  input, select, textarea {
+    font: inherit;
+    padding: 9px 10px;
+    border: 1px solid #c6ced8;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(184, 50, 39, 0.25);
+    border-color: var(--accent);
+  }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .plan-card {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .plan-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .plan-card input {
+    margin-top: 3px;
+    accent-color: var(--accent);
+  }
+  .plan-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: block;
+  }
+  .plan-desc {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 2px;
+  }
+  .riders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+  }
+  .rider-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 0.83rem;
+    cursor: pointer;
+    background: #fafbfc;
+  }
+  .rider-item input {
+    margin-top: 2px;
+    accent-color: var(--accent);
+  }
+  .hint {
+    font-size: 0.82rem;
+    color: var(--ok);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .estimate-box {
+    background: #142238;
+    color: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .estimate-box small {
+    display: block;
+    color: #cbd5e1;
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+  .estimate-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary {
+    background: #e5e9f0;
+    color: var(--ink);
+  }
+  .ready-box {
+    display: none;
+    margin-top: 14px;
+    border: 1.5px solid var(--ok);
+    background: #eef9f3;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .ready-box.show { display: block; }
+  .saved-row {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 0.86rem;
+    background: #fafbfc;
+  }
+  .hidden { display: none !important; }
+  footer {
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 8px 0 28px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand-row">
+    <div class="badge">UA</div>
+    <div>
+      <h1>Advisor Home Desk — Assurance Proposal</h1>
+      <p>Fill out your details and send the proposal straight to your advisor on WhatsApp (+94 75 693 9991)</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist">
+    <button type="button" class="active" data-tab="proposal">1. Proposal Form</button>
+    <button type="button" data-tab="calculators">2. Goal Calculators</button>
+    <button type="button" data-tab="saved">3. Saved on Device (<span id="savedCount">0</span>)</button>
+    <button type="button" data-tab="portals">4. Dividends &amp; Portals</button>
+  </nav>
+
+  <section id="tab-proposal" class="panel active">
+    <form id="proposalForm" novalidate>
+      <div class="card">
+        <h2>1 Client Details</h2>
+        <p class="sub">Enter your details below and tap confirm at the bottom to send your proposal on WhatsApp.</p>
+        <div class="grid">
+          <label class="field">Full Name (as per NIC / Passport) *
+            <input type="text" id="fullName" required>
+          </label>
+          <label class="field">NIC or Passport Number *
+            <input type="text" id="nicNumber" required>
+          </label>
+          <label class="field">Date of Birth *
+            <input type="date" id="dob" required>
+          </label>
+          <label class="field">Client Mobile / WhatsApp Number *
+            <input type="tel" id="mobile" placeholder="+94 7X XXX XXXX" required>
+          </label>
+          <label class="field">Email Address *
+            <input type="email" id="email" required>
+          </label>
+          <label class="field">Occupation
+            <select id="occupation">
+              <option value="">Select occupation</option>
+              <option>Software / IT Professional</option>
+              <option>Business Owner / Self-Employed</option>
+              <option>Government / Public Sector</option>
+              <option>Banking / Finance / Accounting</option>
+              <option>Healthcare / Medical</option>
+              <option>Education / Teaching</option>
+              <option>Tourism / Hospitality</option>
+              <option>Engineering / Construction</option>
+              <option>Student</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field">City / Town *
+            <select id="city" required>
+              <option value="">Select One</option>
+              <option>Ambalangoda</option><option>Ampara</option><option>Anuradhapura</option>
+              <option>Badulla</option><option>Balangoda</option><option>Bandarawela</option>
+              <option>Batticaloa</option><option>Beruwala</option><option>Chavakacheri</option>
+              <option>Chilaw</option><option>Colombo</option><option>Dambulla</option>
+              <option>Dehiwala-Mount Lavinia</option><option>Eravur</option><option>Galle</option>
+              <option>Gampaha</option><option>Gampola</option><option>Hambantota</option>
+              <option>Haputale</option><option>Harispattuwa</option><option>Hatton</option>
+              <option>Horana</option><option>Ja-Ela</option><option>Jaffna</option>
+              <option>Kadugannawa</option><option>Kalmunai</option><option>Kalutara</option>
+              <option>Kandy</option><option>Kattankudy</option><option>Katunayake</option>
+              <option>Kegalle</option><option>Kelaniya</option><option>Kolonnawa</option>
+              <option>Kuliyapitiya</option><option>Kurunegala</option><option>Mannar</option>
+              <option>Matale</option><option>Matara</option><option>Minuwangoda</option>
+              <option>Moneragala</option><option>Moratuwa</option><option>Nawalapitiya</option>
+              <option>Negombo</option><option>Nuwara Eliya</option><option>Panadura</option>
+              <option>Peliyagoda</option><option>Point Pedro</option><option>Puttalam</option>
+              <option>Ratnapura</option><option>Seethawakapura / Avissawella</option><option>Sigiriya</option>
+              <option>Sri Jayawardenapura Kotte</option><option>Talawakele</option><option>Tangalle</option>
+              <option>Trincomalee</option><option>Valvettithurai</option><option>Vavuniya</option>
+              <option>Wattala</option><option>Wattegama</option><option>Weligama</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2 All Plans &amp; Optional Covers</h2>
+        <p class="sub" id="planRangeSubtitle">Choose a plan, policy term (10 to 40 years), policy start year, and any optional riders.</p>
+
+        <div id="plansContainer" class="plans-grid">
+          <label class="plan-card selected">
+            <input type="radio" name="plan" value="Union Assurance FlexLife" data-min-term="10" data-max-term="40" data-default-term="20" checked>
+            <span>
+              <span class="plan-title">Union Assurance FlexLife</span>
+              <span class="plan-desc">All-in-one plan covering retirement, protection, investment, education, and health with top-ups, partial withdrawals, and loyalty bonus. Term: 10 to 40 years</span>
+            </span>
+          </label>
+
+          <label class="plan-card">
+            <input type="radio" name="plan" value="Union Life Plus" data-min-term="10" data-max-term="30" data-default-term="20">
+            <span>
+              <span class="plan-title">Union Life Plus</span>
+              <span class="plan-desc">Comprehensive protection paired with competitive dividend returns and a loyalty bonus at maturity. Term: 10 to 30 years</span>
+            </span>
+          </label>
+
+          <label class="plan-card">
+            <input type="radio" name="plan" value="Union Assurance Premier Life" data-min-term="12" data-max-term="40" data-default-term="20">
+            <span>
+              <span class="plan-title">Union Assurance Premier Life</span>
+              <span class="plan-desc">Wealth-growth and protection plan with top-ups, partial withdrawals, and a loyalty bonus up to 1500% of annualised basic premium at maturity. Term: 12 to 40 years</span>
+            </span>
+          </label>
+
+          <label class="plan-card">
+            <input type="radio" name="plan" value="Union Single Premium Advantage" data-min-term="5" data-max-term="30" data-default-term="10">
+            <span>
+              <span class="plan-title">Union Single Premium Advantage</span>
+              <span class="plan-desc">One-time premium investment plan with declared annual dividends and 105% death cover on initial premium. One-Time Payment | Term: 5 to 30 years</span>
+            </span>
+          </label>
+
+          <label class="plan-card">
+            <input type="radio" name="plan" value="Union Sisumaga Plus" data-min-term="10" data-max-term="30" data-default-term="15">
+            <span>
+              <span class="plan-title">Union Sisumaga Plus</span>
+              <span class="plan-desc">Education-focused life insurance solution to build a fund for your child's future studies. Term: 10 to 30 years</span>
+            </span>
+          </label>
+
+          <label class="plan-card">
+            <input type="radio" name="plan" value="Union Pension Advantage" data-min-term="10" data-max-term="30" data-default-term="20">
+            <span>
+              <span class="plan-title">Union Pension Advantage</span>
+              <span class="plan-desc">Retirement-focused plan designed to build a steady retirement fund. Term: 10 to 30 years</span>
+            </span>
+          </label>
+
+          <label class="plan-card">
+            <input type="radio" name="plan" value="Super Investor" data-min-term="10" data-max-term="30" data-default-term="20">
+            <span>
+              <span class="plan-title">Super Investor</span>
+              <span class="plan-desc">Policy documentation covers eligible entry ages 18 to 65 and terms from 10 to 30 years. Entry age 18–65 | Term: 10 to 30 years</span>
+            </span>
+          </label>
+
+          <label class="plan-card">
+            <input type="radio" name="plan" value="Clicklife Digital Product" data-min-term="5" data-max-term="40" data-default-term="10">
+            <span>
+              <span class="plan-title">Clicklife Digital Product</span>
+              <span class="plan-desc">App-based life cover in three fixed tiers (up to LKR 3,000,000 in Option 3) with built-in Accidental Death Benefit and optional Cancer Care add-on. Digital | Up to LKR 3,000,000 (Option 3)</span>
+            </span>
+          </label>
+
+          <label class="plan-card">
+            <input type="radio" name="plan" value="Union Protect (Group)" data-min-term="5" data-max-term="40" data-default-term="10">
+            <span>
+              <span class="plan-title">Union Protect (Group)</span>
+              <span class="plan-desc">Group life protection for companies with 10 or more employees (renewable group terms), with dedicated employee riders below. Corporate / Group (10+ employees)</span>
+            </span>
+          </label>
+        </div>
+
+        <div id="clicklifeBox" class="grid hidden" style="margin-bottom:12px;">
+          <label class="field">Clicklife Coverage Tier
+            <select id="clicklifeTier">
+              <option>Option 1 (Fixed Tier)</option>
+              <option>Option 2 (Fixed Tier)</option>
+              <option>Option 3 (Up to LKR 3,000,000)</option>
+            </select>
+          </label>
+          <label class="rider-item" style="align-self:end;">
+            <input type="checkbox" id="cancerCareAddOn">
+            <span><strong>Cancer Care Add-On</strong><br>Stage-based lump sum + monthly income up to 12 months</span>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label class="field">Primary Life Goal *
+            <select id="lifeGoal" required>
+              <option>Protection</option>
+              <option>Investment</option>
+              <option>Retirement</option>
+              <option>Education</option>
+              <option>Health</option>
+            </select>
+          </label>
+          <label class="field">Sum Assured / Contribution (LKR) *
+            <select id="sumAssured">
+              <option value="500000">LKR 500,000</option>
+              <option value="1000000">LKR 1,000,000</option>
+              <option value="2000000" selected>LKR 2,000,000</option>
+              <option value="2500000">LKR 2,500,000</option>
+              <option value="3000000">LKR 3,000,000</option>
+              <option value="5000000">LKR 5,000,000</option>
+              <option value="7500000">LKR 7,500,000</option>
+              <option value="10000000">LKR 10,000,000</option>
+              <option value="15000000">LKR 15,000,000</option>
+              <option value="25000000">LKR 25,000,000</option>
+              <option value="custom">Custom Amount (LKR)</option>
+            </select>
+          </label>
+          <label class="field hidden" id="customAmountWrap">Custom Amount (LKR)
+            <input type="number" id="customAmount" min="100000" step="50000" placeholder="e.g. 4000000">
+          </label>
+          <label class="field">Policy Term (Years) *
+            <select id="policyTerm" required></select>
+            <span id="policyTermHint" class="hint">Runs from 2026 to 2046 (20 years).</span>
+          </label>
+          <label class="field">Policy Start Year *
+            <select id="policyStartYear" required>
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+              <option value="2031">2031</option>
+            </select>
+          </label>
+          <label class="field">Payment Frequency *
+            <select id="paymentFrequency" required>
+              <option value="Monthly">Monthly</option>
+              <option value="Quarterly">Quarterly</option>
+              <option value="Half-Yearly">Half-Yearly</option>
+              <option value="Annual">Annual</option>
+              <option value="Single Premium (One-Time)">Single Premium (One-Time)</option>
+            </select>
+          </label>
+          <label class="field">Preferred Maturity Payout *
+            <select id="maturityPayout" required>
+              <option>Lump Sum</option>
+              <option>Monthly Income (Annuity)</option>
+            </select>
+          </label>
+        </div>
+
+        <h3>Hospitalisation &amp; Health Covers</h3>
+        <div id="ridersHealth" class="riders-grid">
+          <label class="rider-item"><input type="checkbox" name="rider" value="Union Health 360"><span><strong>Union Health 360</strong><br>Optional hospitalisation cover</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Union Smart Health Premier"><span><strong>Union Smart Health Premier</strong><br>Optional hospitalisation cover</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Hospital Cash Benefit"><span><strong>Hospital Cash Benefit</strong><br>Daily cash benefit during hospital stays</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Hospital Cash Child Benefit"><span><strong>Hospital Cash Child Benefit</strong><br>Daily benefit if insured's child is hospitalised</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Comprehensive Surgery Benefit"><span><strong>Comprehensive Surgery Benefit</strong><br>Lump sum after surgery from accident or illness</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Suwamaga Critical Illness Benefit"><span><strong>Suwamaga Critical Illness Benefit</strong><br>Lump sum for treatment of critical illness</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Child Health Benefit"><span><strong>Child Health Benefit</strong><br>Daily cash benefit plus 244 child surgeries</span></label>
+        </div>
+
+        <h3>Disability &amp; Waiver Covers</h3>
+        <div id="ridersDisability" class="riders-grid">
+          <label class="rider-item"><input type="checkbox" name="rider" value="Extended Partial Disability"><span><strong>Extended Partial Disability</strong><br>Percentage payout for accidental partial permanent disability</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Total and Permanent Disability (Accident or Sickness)"><span><strong>Total and Permanent Disability (Accident or Sickness)</strong><br>Paid in 5 equal annual instalments</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Total Permanent Disability due to Accident Only"><span><strong>Total Permanent Disability due to Accident Only</strong><br>Paid in 5 equal annual instalments</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Waiver of Premium on Total Permanent Disability"><span><strong>Waiver of Premium on Total Permanent Disability</strong><br>Future premiums waived while dividends continue</span></label>
+        </div>
+
+        <h3>Additional Death &amp; Family Covers</h3>
+        <div id="ridersFamily" class="riders-grid">
+          <label class="rider-item"><input type="checkbox" name="rider" value="Level Term Benefit"><span><strong>Level Term Benefit</strong><br>Enhance death cover up to 20x basic death cover</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Accidental Death Benefit"><span><strong>Accidental Death Benefit</strong><br>Extra lump sum on accidental demise</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Spouse Protection Benefit"><span><strong>Spouse Protection Benefit</strong><br>Lump sum payout on demise of spouse</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Funeral Expense Benefit"><span><strong>Funeral Expense Benefit</strong><br>Covers funeral expenses upon demise</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Family Income Benefit"><span><strong>Family Income Benefit</strong><br>Supplementary loss-of-income rider</span></label>
+        </div>
+
+        <h3>Union Protect (Group) Employee Riders</h3>
+        <div id="ridersGroup" class="riders-grid">
+          <label class="rider-item"><input type="checkbox" name="rider" value="Group health plus rider"><span><strong>Group health plus rider</strong><br>Corporate group add-on</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Juvenile cover (Group)"><span><strong>Juvenile cover (Group)</strong><br>Corporate group child cover add-on</span></label>
+          <label class="rider-item"><input type="checkbox" name="rider" value="Group Spouse cover"><span><strong>Group Spouse cover</strong><br>Corporate group spouse add-on</span></label>
+        </div>
+
+        <div class="estimate-box">
+          <div>
+            <strong>Demo Monthly Estimate (Placeholder Formula)</strong>
+            <small>Official quotes depend on age, medical underwriting, and policy conditions inside Union Assurance's advisor system.</small>
+          </div>
+          <div id="estimateValue" class="estimate-val">LKR 0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3 Nominee &amp; Send to Advisor on WhatsApp</h2>
+        <p class="sub">When you tap confirm, WhatsApp opens pre-filled with your full proposal addressed to +94 75 693 9991.</p>
+        <div class="grid">
+          <label class="field">Nominee Full Name *
+            <input type="text" id="nomineeName" required>
+          </label>
+          <label class="field">Relationship to Applicant *
+            <select id="nomineeRelation" required>
+              <option value="">Select relationship</option>
+              <option>Spouse</option>
+              <option>Child</option>
+              <option>Parent</option>
+              <option>Sibling</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label class="field" style="margin-top:12px;">Notes or Questions for Advisor
+          <textarea id="advisorNotes" rows="3"></textarea>
+        </label>
+        <div class="actions">
+          <button type="reset" class="btn btn-secondary">Clear Form</button>
+          <button type="submit" class="btn btn-primary">Confirm &amp; Open WhatsApp to Advisor</button>
+        </div>
+        <div id="readyBox" class="ready-box">
+          <strong>Proposal Ready — Tap Send Inside WhatsApp</strong>
+          <div style="margin:4px 0 8px;">Reference ID: <strong id="refIdText"></strong></div>
+          <div class="actions" style="margin-top:6px;">
+            <button type="button" id="openWaAgain" class="btn btn-primary">Open WhatsApp to Advisor Again</button>
+            <button type="button" onclick="window.print()" class="btn btn-secondary">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section id="tab-calculators" class="panel">
+    <div class="card">
+      <h2>Protection, Education &amp; Retirement Calculators</h2>
+      <p class="sub">Simple planning math to talk through goals with clients by phone.</p>
+      <div class="grid">
+        <label class="field">Goal Type
+          <select id="calcGoalType">
+            <option>Protection Cover Target</option>
+            <option>Education Fund Target</option>
+            <option>Retirement Fund Target</option>
+          </select>
+        </label>
+        <label class="field">Target Amount (LKR)
+          <input type="number" id="calcTarget" value="5000000" min="0" step="100000">
+        </label>
+        <label class="field">Already Saved (LKR)
+          <input type="number" id="calcSaved" value="500000" min="0" step="50000">
+        </label>
+        <label class="field">Years Until Goal
+          <input type="number" id="calcYears" value="15" min="1" max="40">
+        </label>
+        <label class="field">Assumed Yearly Growth (%)
+          <input type="number" id="calcRate" value="8" min="0" max="25" step="0.5">
+        </label>
+      </div>
+      <div class="estimate-box">
+        <div>
+          <strong>Estimated Monthly Saving Needed (Demo Math)</strong>
+          <small>Illustrative compound calculation only; not a declared dividend guarantee.</small>
+        </div>
+        <div id="calcResult" class="estimate-val">LKR 0</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-saved" class="panel">
+    <div class="card">
+      <h2>Proposals Saved on This Device</h2>
+      <p class="sub">Each device only sees forms submitted on that device. Client submissions sent via WhatsApp arrive directly in your grandmother's WhatsApp chat (+94 75 693 9991).</p>
+      <div id="savedList"></div>
+      <div class="actions">
+        <button type="button" id="clearSavedBtn" class="btn btn-secondary">Clear All Saved Records</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-portals" class="panel">
+    <div class="card">
+      <h2>Official Union Assurance Pages</h2>
+      <p class="sub">Quick links from home without visiting a branch.</p>
+      <p class="sub"><strong>Advisor WhatsApp configured:</strong> All proposals open directly to +94 75 693 9991 ( 94756939991 ). Official policy underwriting, signatures, and payments still go through Union Assurance's own portals below.</p>
+      <div class="grid">
+        <div class="saved-row">
+          <strong>Union Assurance Homepage</strong>
+          <p class="sub" style="margin:4px 0 8px;">Plans, product brochures, and company updates.</p>
+          <a class="btn btn-secondary" href="https://unionassurance.com/" target="_blank" rel="noopener">Open Website</a>
+        </div>
+        <div class="saved-row">
+          <strong>Optional Covers (Riders)</strong>
+          <p class="sub" style="margin:4px 0 8px;">Official terms for health, disability, and family riders.</p>
+          <a class="btn btn-secondary" href="https://unionassurance.com/" target="_blank" rel="noopener">Open Optional Covers</a>
+        </div>
+        <div class="saved-row">
+          <strong>Dividend Returns History</strong>
+          <p class="sub" style="margin:4px 0 8px;">Check published annual dividend rates directly.</p>
+          <a class="btn btn-secondary" href="https://unionassurance.com/" target="_blank" rel="noopener">Open Union Assurance</a>
+        </div>
+        <div class="saved-row">
+          <strong>Customer Portal &amp; Clicklife</strong>
+          <p class="sub" style="margin:4px 0 8px;">Digital servicing, Clicklife app info, and policy access.</p>
+          <a class="btn btn-secondary" href="https://unionassurance.com/" target="_blank" rel="noopener">Open Portal Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Independent offline advisor workspace referencing plan and rider details discussed from unionassurance.com (not affiliated with Union Assurance PLC; premium and goal math are illustrative placeholders).
+  </footer>
+</main>
+
+<script>
+const ADVISOR_WA = "94756939991";
+const STORAGE_KEY = "ua_advisor_saved_proposals_v1";
+
+// Published Union Assurance policy term ranges (with 5–40 fallback where no fixed term is published)
+const PLAN_TERM_RULES = {
+  "Union Assurance FlexLife":       { minTerm: 10, maxTerm: 40, defaultTerm: 20, rateFactor: 0.0042 },
+  "Union Life Plus":                { minTerm: 10, maxTerm: 30, defaultTerm: 20, rateFactor: 0.0040 },
+  "Union Assurance Premier Life":   { minTerm: 12, maxTerm: 40, defaultTerm: 20, rateFactor: 0.0048 },
+  "Union Single Premium Advantage": { minTerm: 5,  maxTerm: 30, defaultTerm: 10, rateFactor: 0.0035 },
+  "Union Sisumaga Plus":            { minTerm: 10, maxTerm: 30, defaultTerm: 15, rateFactor: 0.0044 },
+  "Union Pension Advantage":        { minTerm: 10, maxTerm: 30, defaultTerm: 20, rateFactor: 0.0045 },
+  "Super Investor":                 { minTerm: 10, maxTerm: 30, defaultTerm: 20, rateFactor: 0.0046 },
+  "Clicklife Digital Product":      { minTerm: 5,  maxTerm: 40, defaultTerm: 10, rateFactor: 0.0028 },
+  "Union Protect (Group)":          { minTerm: 5,  maxTerm: 40, defaultTerm: 10, rateFactor: 0.0020 }
+};
+
+const termSelect = document.getElementById("policyTerm");
+const startYearSelect = document.getElementById("policyStartYear");
+const termHint = document.getElementById("policyTermHint");
+const planRangeSubtitle = document.getElementById("planRangeSubtitle");
+
+function getSelectedPlanRadio() {
+  return document.querySelector('input[name="plan"]:checked') || document.querySelector('input[name="plan"]');
+}
+
+function getPlanRule(planName) {
+  return PLAN_TERM_RULES[planName] || { minTerm: 5, maxTerm: 40, defaultTerm: 20, rateFactor: 0.0042 };
+}
+
+function updateTermRangeText() {
+  const startYear = Number(startYearSelect.value) || 2026;
+  const years = Number(termSelect.value) || 20;
+  const endYear = startYear + years;
+  termHint.textContent = `Runs from ${startYear} to ${endYear} (${years} ${years === 1 ? "year" : "years"}).`;
+}
+
+function updatePolicyYearsForPlan(planName) {
+  const rule = getPlanRule(planName);
+  const previousTerm = Number(termSelect.value);
+
+  termSelect.innerHTML = "";
+  for (let yr = rule.minTerm; yr <= rule.maxTerm; yr++) {
+    const opt = document.createElement("option");
+    opt.value = String(yr);
+    opt.textContent = `${yr} ${yr === 1 ? "Year" : "Years"}`;
+    termSelect.appendChild(opt);
+  }
+
+  const nextTerm =
+    previousTerm >= rule.minTerm && previousTerm <= rule.maxTerm
+      ? previousTerm
+      : rule.defaultTerm;
+  termSelect.value = String(nextTerm);
+
+  planRangeSubtitle.textContent = `Choose a plan, policy term (${rule.minTerm} to ${rule.maxTerm} years), policy start year, and any optional riders.`;
+
+  document.getElementById("clicklifeBox").classList.toggle("hidden", planName !== "Clicklife Digital Product");
+  document.querySelectorAll(".plan-card").forEach(card => {
+    const input = card.querySelector("input");
+    card.classList.toggle("selected", Boolean(input && input.checked));
+  });
+
+  updateTermRangeText();
+  recalculateEstimate();
+}
+
+function getSumAssured() {
+  const val = document.getElementById("sumAssured").value;
+  if (val === "custom") {
+    return Math.max(0, Number(document.getElementById("customAmount").value) || 0);
+  }
+  return Number(val) || 0;
+}
+
+function formatLKR(amount) {
+  return "LKR " + Math.round(amount).toLocaleString("en-US");
+}
+
+function recalculateEstimate() {
+  const radio = getSelectedPlanRadio();
+  const rule = getPlanRule(radio ? radio.value : "");
+  const sum = getSumAssured();
+  const years = Math.max(1, Number(termSelect.value) || rule.defaultTerm);
+  const ridersCount = document.querySelectorAll('input[name="rider"]:checked').length;
+  const termFactor = 1 + (20 - Math.min(years, 40)) * 0.012;
+  const monthly = Math.max(0, (sum * rule.rateFactor * termFactor) / 12 + ridersCount * 650);
+  document.getElementById("estimateValue").textContent = formatLKR(monthly);
+}
+
+document.querySelectorAll('input[name="plan"]').forEach(radio => {
+  radio.addEventListener("change", () => updatePolicyYearsForPlan(radio.value));
+});
+
+termSelect.addEventListener("change", () => {
+  updateTermRangeText();
+  recalculateEstimate();
+});
+
+startYearSelect.addEventListener("change", updateTermRangeText);
+
+document.getElementById("sumAssured").addEventListener("change", (e) => {
+  document.getElementById("customAmountWrap").classList.toggle("hidden", e.target.value !== "custom");
+  recalculateEstimate();
+});
+document.getElementById("customAmount").addEventListener("input", recalculateEstimate);
+document.querySelectorAll('input[name="rider"]').forEach(cb => cb.addEventListener("change", recalculateEstimate));
+
+function updateCalculator() {
+  const target = Number(document.getElementById("calcTarget").value) || 0;
+  const saved = Number(document.getElementById("calcSaved").value) || 0;
+  const years = Math.max(1, Number(document.getElementById("calcYears").value) || 1);
+  const annualRate = (Number(document.getElementById("calcRate").value) || 0) / 100;
+  const months = years * 12;
+  const r = annualRate / 12;
+  const futureSaved = saved * Math.pow(1 + r, months);
+  const gap = Math.max(0, target - futureSaved);
+  const monthlyNeeded = r > 0 ? (gap * r) / (Math.pow(1 + r, months) - 1) : gap / months;
+  document.getElementById("calcResult").textContent = formatLKR(monthlyNeeded);
+}
+["calcGoalType", "calcTarget", "calcSaved", "calcYears", "calcRate"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateCalculator);
+});
+
+function loadSaved() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function renderSaved() {
+  const records = loadSaved();
+  document.getElementById("savedCount").textContent = String(records.length);
+  const list = document.getElementById("savedList");
+  if (!records.length) {
+    list.innerHTML = '<p class="sub">No saved proposals on this device yet.</p>';
+    return;
+  }
+  list.innerHTML = records.map(r => `
+    <div class="saved-row">
+      <strong>${r.refId}</strong> — ${r.fullName} (${r.city})<br>
+      Plan: <strong>${r.plan}</strong> | Term: ${r.term} yrs (${r.startYear}–${r.endYear}) | Sum Assured: ${formatLKR(r.sumAssured)}
+    </div>`).join("");
+}
+
+let lastWaUrl = "";
+document.getElementById("proposalForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const radio = getSelectedPlanRadio();
+  const planName = radio ? radio.value : "Union Assurance FlexLife";
+  const startYear = Number(startYearSelect.value) || 2026;
+  const term = Number(termSelect.value) || 20;
+  const endYear = startYear + term;
+  const sumAssured = getSumAssured();
+  const riders = Array.from(document.querySelectorAll('input[name="rider"]:checked')).map(el => el.value);
+  const refId = "UA-" + Date.now().toString().slice(-6);
+
+  const record = {
+    refId,
+    fullName: document.getElementById("fullName").value.trim() || "Client",
+    nic: document.getElementById("nicNumber").value.trim(),
+    dob: document.getElementById("dob").value,
+    mobile: document.getElementById("mobile").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    occupation: document.getElementById("occupation").value,
+    city: document.getElementById("city").value || "Not specified",
+    plan: planName,
+    goal: document.getElementById("lifeGoal").value,
+    sumAssured,
+    term,
+    startYear,
+    endYear,
+    freq: document.getElementById("paymentFrequency").value,
+    payout: document.getElementById("maturityPayout").value,
+    riders,
+    nominee: document.getElementById("nomineeName").value.trim(),
+    relation: document.getElementById("nomineeRelation").value,
+    notes: document.getElementById("advisorNotes").value.trim()
+  };
+
+  const saved = loadSaved();
+  saved.unshift(record);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 25)));
+  renderSaved();
+
+  const lines = [
+    `Union Assurance Proposal (${refId})`,
+    `Name: ${record.fullName}`,
+    `NIC/Passport: ${record.nic}`,
+    `DOB: ${record.dob}`,
+    `Mobile: ${record.mobile}`,
+    `Email: ${record.email}`,
+    `Occupation: ${record.occupation}`,
+    `City: ${record.city}`,
+    `Plan: ${record.plan}`,
+    `Goal: ${record.goal}`,
+    `Sum Assured: ${formatLKR(record.sumAssured)}`,
+    `Policy Term: ${record.term} Years (${record.startYear} to ${record.endYear})`,
+    `Payment Frequency: ${record.freq}`,
+    `Maturity Payout: ${record.payout}`,
+    `Riders: ${record.riders.length ? record.riders.join(", ") : "None"}`,
+    `Nominee: ${record.nominee} (${record.relation})`,
+    record.notes ? `Notes: ${record.notes}` : ""
+  ].filter(Boolean);
+
+  lastWaUrl = "https://wa.me/" + ADVISOR_WA + "?text=" + encodeURIComponent(lines.join("\n"));
+  document.getElementById("refIdText").textContent = refId;
+  document.getElementById("readyBox").classList.add("show");
+  window.open(lastWaUrl, "_blank", "noopener");
+});
+
+document.getElementById("openWaAgain").addEventListener("click", () => {
+  if (lastWaUrl) window.open(lastWaUrl, "_blank", "noopener");
+});
+
+document.getElementById("proposalForm").addEventListener("reset", () => {
+  setTimeout(() => {
+    document.getElementById("readyBox").classList.remove("show");
+    document.getElementById("customAmountWrap").classList.add("hidden");
+    const radio = getSelectedPlanRadio();
+    updatePolicyYearsForPlan(radio ? radio.value : "Union Assurance FlexLife");
+  }, 0);
+});
+
+document.getElementById("clearSavedBtn").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  renderSaved();
+});
+
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+updatePolicyYearsForPlan(getSelectedPlanRadio().value);
+updateCalculator();
+renderSaved();
+</script>
+</body>
+</html>
